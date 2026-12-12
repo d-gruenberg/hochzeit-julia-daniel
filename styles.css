@@ -74,6 +74,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .section--muted { background: #eef2ed; }
 .section__inner { max-width: 1120px; margin-inline: auto; }
 .section__heading { max-width: 640px; margin-bottom: 2.5rem; }
+.section__lead { margin: 1.25rem 0 0; color: var(--muted); font-size: 1.0625rem; }
 .section h2 { margin: 0; font-size: 3.25rem; line-height: 1.1; }
 .intro__grid, .split, .rsvp__grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 4rem; align-items: start; }
 .intro__copy, .content-stack, .rsvp__grid > div:first-child { color: var(--muted); font-size: 1.0625rem; }
@@ -110,7 +111,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .info-grid article { padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .info-grid .info-wide { grid-column: 1 / -1; }
 .info-grid .info-wide p { max-width: 72ch; }
-.info-grid .info-welcome { padding-top: 0; border-top: 0; }
 .info-grid h3, .witness-block h3 { margin: 0 0 .75rem; font-size: 1.75rem; line-height: 1.2; }
 .info-grid p { margin: 0; color: var(--muted); }
 .witness-block { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
@@ -120,6 +120,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .witnesses small { color: var(--muted); font-size: .875rem; }
 .witnesses a { display: flex; align-items: center; min-height: 44px; font-size: .9375rem; color: var(--green-dark); }
 .rsvp { background: #e7eff2; }
+.rsvp h2 { color: var(--ink); }
 .rsvp-deadline { margin: 1.25rem 0; color: var(--ink); }
 .rsvp-deadline time { display: block; font-weight: 600; }
 .direct-contact { display: inline-block; padding-block: .75rem; overflow-wrap: anywhere; color: var(--green-dark); }
@@ -183,6 +184,7 @@ input[type='radio'] { width: 20px; height: 20px; margin: 0; accent-color: var(--
   .section { padding: 3rem 1.25rem; }
   .section h2 { font-size: 2.25rem; }
   .section__heading { margin-bottom: 1.75rem; }
+  .section__lead { font-size: 1rem; }
   .intro__copy, .content-stack, .rsvp__grid > div:first-child { font-size: 1rem; }
   .timeline { grid-template-columns: 1fr; }
   .timeline li { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: .75rem; padding: 1.25rem 0; border-left: 0; border-top: 1px solid var(--line); }
