@@ -60,8 +60,8 @@
         addEventListener('pageshow', event => { if (event.persisted) finish(); });
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=15" />
-    <script src="script.js?v=12" defer></script>
+    <link rel="stylesheet" href="styles.css?v=16" />
+    <script src="script.js?v=13" defer></script>
   </head>
   <body>
     <div class="invitation-intro" role="dialog" aria-modal="true" aria-label="Julia und Daniel – unsere Einladung">
@@ -359,11 +359,15 @@
         <div class="person-heading"><span class="person-title" aria-hidden="true">Person</span><button type="button" class="remove-person" aria-label="Person entfernen"><span class="icon close-icon" aria-hidden="true"></span> Entfernen</button></div>
         <label>Vor- und Nachname<input class="person-name" type="text" required autocomplete="off" aria-describedby="nameHint" maxlength="120" /></label>
         <fieldset class="attendance"><legend>Bist du dabei?</legend>
-          <label><input type="radio" value="yes" required /> Ich komme</label>
-          <label><input type="radio" value="no" required /> Leider nicht</label>
+          <label><input type="radio" class="attendance-input" value="yes" required /> Ich komme</label>
+          <label><input type="radio" class="attendance-input" value="no" required /> Leider nicht</label>
         </fieldset>
         <fieldset class="meal-fields" hidden disabled>
-          <label>Essen<select class="person-food" required><option value="">Bitte auswählen</option><option>Fleisch</option><option>Vegetarisch</option><option>Vegan</option></select></label>
+          <fieldset class="attendance food-choice"><legend>Essen</legend>
+            <label><input type="radio" value="Fleisch" required /> Fleisch</label>
+            <label><input type="radio" value="Vegetarisch" required /> Vegetarisch</label>
+            <label><input type="radio" value="Vegan" required /> Vegan</label>
+          </fieldset>
           <label>Allergien / Unverträglichkeiten <span class="optional">optional</span><textarea class="person-allergies" rows="2" placeholder="z. B. Nüsse, Laktose oder keine" maxlength="1500"></textarea></label>
         </fieldset>
       </fieldset>

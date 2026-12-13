@@ -254,8 +254,8 @@ let personId = 0;
 function personData() {
   return [...people.querySelectorAll('.person')].map((person) => ({
     name: person.querySelector('.person-name').value.trim(),
-    attending: person.querySelector('input[type="radio"]:checked')?.value === 'yes',
-    food: person.querySelector('.person-food').value,
+    attending: person.querySelector('.attendance-input:checked')?.value === 'yes',
+    food: person.querySelector('.food-choice input:checked')?.value || '',
     allergies: person.querySelector('.person-allergies').value.trim(),
   }));
 }
@@ -268,7 +268,7 @@ function updateForm() {
     remove.hidden = persons.length === 1;
     remove.setAttribute('aria-label', `Person ${index + 1} entfernen`);
     const meal = person.querySelector('.meal-fields');
-    meal.hidden = meal.disabled = person.querySelector('input[type="radio"]:checked')?.value !== 'yes';
+    meal.hidden = meal.disabled = person.querySelector('.attendance-input:checked')?.value !== 'yes';
   });
   const attending = personData().some((person) => person.attending);
   roomFields.hidden = roomFields.disabled = !attending;
@@ -281,7 +281,8 @@ function addPerson(focus = true) {
   const fragment = template.content.cloneNode(true);
   const person = fragment.querySelector('.person');
   const id = ++personId;
-  person.querySelectorAll('input[type="radio"]').forEach((input) => { input.name = `attendance-${id}`; });
+  person.querySelectorAll('.attendance-input').forEach((input) => { input.name = `attendance-${id}`; });
+  person.querySelectorAll('.food-choice input').forEach((input) => { input.name = `food-${id}`; });
   person.querySelector('.remove-person').addEventListener('click', () => {
     const target = person.previousElementSibling || person.nextElementSibling;
     person.remove();
@@ -313,7 +314,6 @@ function buildMessage() {
       lines.push(`Anzahl Zimmer: ${form.elements.roomCount.value}`);
       lines.push(`Belegung / weitere Zimmerwünsche: ${form.elements.occupancy.value.trim() || 'noch offen'}`);
     }
-    lines.push('', 'Wir freuen uns auf euch!');
   } else lines.push('Leider können wir nicht dabei sein. Wir wünschen euch einen wunderschönen Tag!');
   return lines.join('\n');
 }
