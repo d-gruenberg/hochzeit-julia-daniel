@@ -314,8 +314,8 @@ function buildMessage() {
       lines.push(`Anzahl Zimmer: ${form.elements.roomCount.value}`);
       lines.push(`Belegung / weitere Zimmerwünsche: ${form.elements.occupancy.value.trim() || 'noch offen'}`);
     }
-  } else lines.push('Leider können wir nicht dabei sein. Wir wünschen euch einen wunderschönen Tag!');
-  return lines.join('\n');
+  }
+  return lines.join('\n').trimEnd();
 }
 function validMessage() {
   people.querySelectorAll('.person-name').forEach((input) => { input.value = input.value.trim(); });
